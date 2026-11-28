@@ -43,6 +43,7 @@
               {{ neko_container_network }}
           register: neko_network_deletion_result
           changed_when: neko_container_network in neko_network_deletion_result.stdout
+          failed_when: neko_network_deletion_result.rc != 0 and 'not found' not in neko_network_deletion_result.stderr
 
     - name: Ensure Neko path does not exist
       ansible.builtin.file:
