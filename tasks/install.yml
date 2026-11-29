@@ -122,6 +122,9 @@
     mode: "0644"
   register: neko_systemd_service_result
 
+- name: Determine whether Neko container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Neko needs a restart
   ansible.builtin.set_fact:
     neko_restart_necessary: >-
@@ -133,4 +136,5 @@
         or neko_network_creation_result_ansible_module.changed | default(false)
         or neko_network_creation_result_command.changed | default(false)
         or neko_systemd_service_result.changed | default(false)
+        or neko_container_stale | bool
       }}
