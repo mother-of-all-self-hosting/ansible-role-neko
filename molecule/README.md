@@ -59,6 +59,10 @@ Tests a standard Neko installation with self-building the container image.
 
 Besides checking that the resulting image is a working, role-configured Neko, it asserts that the image was built on the host rather than pulled, and that it carries the pinned `neko_version`. The latter is what guards the `BASE_IMAGE` build argument: Neko's application Dockerfiles take the server itself from a base image whose Dockerfile default is the floating `:latest` tag. It also enables the Prometheus endpoint that the `default` scenario disables, so that the pair proves the setting in both directions.
 
+### `default-stale-container`
+
+Tests that Neko is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+
 ## Running
 
 By default it is configured to run the scenarios on Ubuntu 26.04.
