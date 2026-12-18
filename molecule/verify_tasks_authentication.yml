@@ -30,7 +30,7 @@
     body_format: json
     body:
       username: molecule-admin
-      password: "{{ neko_expected_admin_password }}"
+      password: "{{ neko_verify_admin_password }}"
     status_code: [200]
     follow_redirects: none
   register: neko_login_admin

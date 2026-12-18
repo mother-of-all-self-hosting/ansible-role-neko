@@ -11,8 +11,8 @@
   gather_facts: false
 
   vars:
-    neko_expected_http_port: 8099
-    neko_expected_admin_password: molecule-admin-9c71
+    neko_verify_http_port: 8099
+    neko_verify_admin_password: molecule-admin-9c71
     neko_base_url: "http://localhost:8099"
 
     neko_verify_units:
@@ -31,19 +31,19 @@
             # `neko_container_image_self_build_name` is derived from `neko_version` through
             # Jinja, so it cannot be read out of the role's defaults directly. Rebuild it here
             # from the leaf that Renovate edits.
-            neko_expected_self_built_image: "m1k1o/neko/firefox:v{{ neko_defaults.neko_version }}"
+            neko_verify_self_built_image: "m1k1o/neko/firefox:v{{ neko_defaults.neko_version }}"
 
         - name: Assert the container runs the locally built image
           ansible.builtin.assert:
-            that: neko_container_info.Config.Image == neko_expected_self_built_image
+            that: neko_container_info.Config.Image == neko_verify_self_built_image
             fail_msg: >-
               The container runs {{ neko_container_info.Config.Image }},
-              not the self-built {{ neko_expected_self_built_image }}
-            success_msg: "The container runs the self-built {{ neko_expected_self_built_image }}"
+              not the self-built {{ neko_verify_self_built_image }}
+            success_msg: "The container runs the self-built {{ neko_verify_self_built_image }}"
 
         - name: Inspect the Neko container image
           ansible.builtin.command:
-            cmd: "docker image inspect {{ neko_expected_self_built_image }}"
+            cmd: "docker image inspect {{ neko_verify_self_built_image }}"
           register: neko_image_raw
           changed_when: false
 

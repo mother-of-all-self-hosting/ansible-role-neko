@@ -13,12 +13,12 @@
   vars:
     # The scenario chose these; they are repeated here because a verifier play does not
     # inherit the provisioner's group_vars.
-    neko_expected_http_port: 8099
-    neko_expected_screen_width: 1280
-    neko_expected_screen_height: 720
-    neko_expected_screen_rate: 25
-    neko_expected_user_password: molecule-user-4f2a
-    neko_expected_admin_password: molecule-admin-9c71
+    neko_verify_http_port: 8099
+    neko_verify_screen_width: 1280
+    neko_verify_screen_height: 720
+    neko_verify_screen_rate: 25
+    neko_verify_user_password: molecule-user-4f2a
+    neko_verify_admin_password: molecule-admin-9c71
     neko_base_url: "http://localhost:8099"
 
     neko_verify_units:
@@ -37,9 +37,9 @@
 
         - name: Assert the container environment carries the configured bind address
           ansible.builtin.assert:
-            that: "(('NEKO_SERVER_BIND=:' ~ neko_expected_http_port) in neko_container_info.Config.Env)"
-            fail_msg: "NEKO_SERVER_BIND=:{{ neko_expected_http_port }} is not in the container's environment"
-            success_msg: "The container's environment binds Neko to port {{ neko_expected_http_port }}"
+            that: "(('NEKO_SERVER_BIND=:' ~ neko_verify_http_port) in neko_container_info.Config.Env)"
+            fail_msg: "NEKO_SERVER_BIND=:{{ neko_verify_http_port }} is not in the container's environment"
+            success_msg: "The container's environment binds Neko to port {{ neko_verify_http_port }}"
 
         ############################################################################
         # The version that is running is the version Renovate bumps
@@ -109,7 +109,7 @@
             body_format: json
             body:
               username: molecule-user
-              password: "{{ neko_expected_user_password }}"
+              password: "{{ neko_verify_user_password }}"
             status_code: [200]
             follow_redirects: none
           register: neko_login_user
@@ -140,12 +140,12 @@
         - name: Assert the screen configuration is the one this scenario asked for
           ansible.builtin.assert:
             that:
-              - neko_screen.json.width == neko_expected_screen_width
-              - neko_screen.json.height == neko_expected_screen_height
-              - neko_screen.json.rate == neko_expected_screen_rate
+              - neko_screen.json.width == neko_verify_screen_width
+              - neko_screen.json.height == neko_verify_screen_height
+              - neko_screen.json.rate == neko_verify_screen_rate
             fail_msg: >-
               Neko reports {{ neko_screen.json.width }}x{{ neko_screen.json.height }}@{{ neko_screen.json.rate }},
-              not {{ neko_expected_screen_width }}x{{ neko_expected_screen_height }}@{{ neko_expected_screen_rate }}
+              not {{ neko_verify_screen_width }}x{{ neko_verify_screen_height }}@{{ neko_verify_screen_rate }}
             success_msg: >-
               Neko runs at {{ neko_screen.json.width }}x{{ neko_screen.json.height }}@{{ neko_screen.json.rate }},
               as configured
