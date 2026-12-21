@@ -22,6 +22,8 @@
     - { "old": "neko_ipfetch", "new": "neko_environment_variables_neko_webrtc_ip_retrieval_url" }
     - { "old": "neko_http_header_content_permission_policy", "new": "neko_http_header_permissions_policy" }
     - { "old": "neko_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "neko_http_header_xss_protection", "new": "<removed> (deprecated; use neko_http_header_content_security_policy instead)" }
+    - { "old": "neko_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Neko settings not defined
   ansible.builtin.fail:
